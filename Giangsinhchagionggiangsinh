@@ -1,1 +1,293 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Universe ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#210f19;color:#fff0e9;font-family:Georgia,serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+:root{--red:#a52d4d;--pink:#f3cbd5;--gold:#e9ca85}
+header{text-align:center;padding:55px 15px 35px;background:radial-gradient(ellipse,#713044,#210f19 75%)}
+.tag{color:var(--gold);letter-spacing:4px;font:11px Arial}
+h1{font-size:clamp(40px,9vw,68px);font-weight:normal;margin:20px 0 10px}
+header p,.desc{color:#e6c1cc;line-height:1.7;font:14px/1.8 Arial}
+main{max-width:850px;margin:auto;padding:12px 16px 60px}
+section{background:#ffffff0d;border:1px solid #e9ca8544;border-radius:22px;padding:23px;margin:20px 0}
+h2{font-size:27px;font-weight:normal;color:#ffe2bd;margin:0 0 12px}
+.center{text-align:center}
+.btn{background:var(--gold);color:#42212d;border:0;border-radius:30px;padding:12px 20px;margin:6px;font:bold 13px Arial}
+.btn.pink{background:var(--pink)}
+.btn.dark{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.tree{text-align:center;font-size:150px;filter:drop-shadow(0 8px 15px #0008)}
+.star{color:var(--gold);font-size:35px}
+.balls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ball{background:linear-gradient(140deg,#f8dce2,#dfa6b6);color:#542336;border:0;border-radius:18px;padding:17px 5px;min-height:105px}
+.ball span{display:block;font-size:27px;margin-bottom:7px}
+.ball strong{font: bold 12px Arial}
+.ball small{display:block;font:11px Arial;margin-top:5px}
+.hidden{display:none!important}
+.view{background:#fff5f0;color:#4a2835;border-radius:16px;padding:18px;margin-top:15px}
+.view h3{font-size:24px;font-weight:normal}
+.view p{white-space:pre-wrap;line-height:1.7;font:14px/1.7 Arial}
+.view img{width:100%;max-height:320px;object-fit:cover;border-radius:12px}
+.field{display:block;width:100%;padding:12px;margin:9px 0;border-radius:10px;border:1px solid #dbaeb9;background:#fff8f5;color:#402832;font:14px Arial}
+textarea.field{min-height:100px}
+.quizOptions{display:grid;gap:10px;margin:15px 0}
+.quizOptions button{border:1px solid #f0d0d6;background:#f6dce2;color:#492333;border-radius:12px;padding:13px;text-align:left}
+#feedback{color:var(--gold);min-height:25px;font:14px Arial}
+.gift{width:130px;height:105px;position:relative;margin:30px auto;cursor:pointer}
+.gift .body{position:absolute;top:25px;width:130px;height:80px;background:#a52346;border:3px solid #f4d4d8}
+.gift .lid{position:absolute;top:0;left:-7px;width:144px;height:30px;background:#d84c6a;border:3px solid #f4d4d8;border-radius:7px;z-index:2;transition:.5s}
+.gift .ribbon{position:absolute;top:0;left:53px;width:24px;height:105px;background:var(--gold);z-index:3}
+.gift.open .lid{transform:translate(-20px,-35px) rotate(-14deg)}
+.letter{background:#fff5ef;color:#512638;padding:20px;border-radius:15px;line-height:1.9;white-space:pre-wrap}
+.admin{border:1px dashed var(--gold)}
+.admin h2{color:#f5d99d}
+label{font:13px Arial;color:#f2cbd4}
+footer{text-align:center;color:#c99ba8;padding:25px;font:12px Arial}
+.snow{position:fixed;top:-15px;color:#fff;pointer-events:none;z-index:9;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media(max-width:420px){section{padding:17px}.balls{gap:8px}.ball{padding:13px 3px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="tag">CHRISTMAS SPECIAL • 2026</div>
+ <h1>Our Little<br>Universe ✦</h1>
+ <p>Một vũ trụ nhỏ, nơi cất giữ những điều<br>tuyệt vời mà chúng mình đã cùng trải qua.</p>
+ <button class="btn" onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">Bắt đầu hành trình ♡</button>
+</header>
+
+<main>
+<section id="memories">
+ <h2>🎄 Memory Forest</h2>
+ <p class="desc">Bảy tháng, bảy quả châu và những câu chuyện chỉ chúng mình mới hiểu. Chạm vào từng quả để khám phá nhé!</p>
+ <div class="center">
+  <div class="star">✦</div>
+  <div class="tree">🎄</div>
+ </div>
+ <div class="balls" id="balls"></div>
+ <div class="view hidden" id="memoryView">
+  <h3 id="memoryTitle"></h3>
+  <img id="memoryImg" class="hidden" alt="Kỷ niệm">
+  <p id="memoryText"></p>
+  <button class="btn pink" onclick="closeMemory()">Đóng kỷ niệm</button>
+ </div>
+</section>
+
+<section id="game">
+ <h2>🧩 How well do you know us?</h2>
+ <p class="desc">Cậu có nhớ những điều nhỏ xíu về chúng mình không?</p>
+ <div id="question" style="font-size:20px;line-height:1.6"></div>
+ <div class="quizOptions" id="options"></div>
+ <div id="feedback"></div>
+ <div class="center">
+  <button class="btn" onclick="nextQuestion()">Câu tiếp theo →</button>
+ </div>
+</section>
+
+<section class="center">
+ <h2>🎁 A Secret Gift</h2>
+ <p class="desc">Có một món quà đang chờ cậu mở đấy.</p>
+ <div class="gift" id="gift" onclick="openGift()">
+  <div class="lid"></div><div class="body"></div><div class="ribbon"></div>
+ </div>
+ <div id="giftContent" class="letter hidden"></div>
+ <p class="desc">Chạm vào hộp quà để mở nhé ♡</p>
+</section>
+
+<section>
+ <h2>💌 A Letter for You</h2>
+ <div class="letter" id="letter"></div>
+ <p class="center" style="color:var(--gold);margin-top:20px">Merry Christmas, my favorite person. ♡</p>
+</section>
+
+<section class="admin" id="admin">
+ <h2>⚙️ Khu vực chuẩn bị món quà</h2>
+ <p class="desc">Đây là khu vực riêng để cậu điền nội dung trước khi gửi. Người nhận sẽ không thấy phần này trong bản xuất bản.</p>
+ <label>Chọn tháng muốn chỉnh sửa</label>
+ <select class="field" id="monthSelect" onchange="loadEditor()">
+  <option>Tháng 6</option><option>Tháng 7</option><option>Tháng 8</option>
+  <option>Tháng 9</option><option>Tháng 10</option><option>Tháng 11</option><option>Tháng 12</option>
+ </select>
+ <label>Tiêu đề kỷ niệm</label>
+ <input class="field" id="memoryHeading" placeholder="Ví dụ: Ngày chúng mình gặp nhau">
+ <label>Chọn ảnh từ điện thoại</label>
+ <input class="field" id="memoryFile" type="file" accept="image/*">
+ <label>Nội dung kỷ niệm</label>
+ <textarea class="field" id="memoryContent" placeholder="Kể lại câu chuyện của tháng này..."></textarea>
+ <button class="btn" onclick="saveMemory()">Lưu kỷ niệm tháng này</button>
+
+ <hr style="border-color:#ffffff22;margin:25px 0">
+ <h2>🎮 Cài đặt trò chơi</h2>
+ <label>Câu hỏi</label>
+ <input class="field" id="qInput" placeholder="Ví dụ: Lần đầu chúng mình nói chuyện là khi nào?">
+ <label>Đáp án A</label><input class="field" id="aInput">
+ <label>Đáp án B</label><input class="field" id="bInput">
+ <label>Đáp án C</label><input class="field" id="cInput">
+ <label>Đáp án đúng</label>
+ <select class="field" id="correct">
+  <option value="0">A</option><option value="1">B</option><option value="2">C</option>
+ </select>
+ <label>Lời giải thích / lời nhắn sau khi trả lời</label>
+ <input class="field" id="explainInput" placeholder="Cậu nhớ giỏi thật đấy!">
+ <button class="btn" onclick="addQuestion()">Thêm câu hỏi</button>
+ <div id="questionList" class="desc"></div>
+
+ <hr style="border-color:#ffffff22;margin:25px 0">
+ <h2>🎁 Nội dung hộp quà</h2>
+ <textarea class="field" id="giftInput" placeholder="Viết điều bất ngờ bên trong hộp quà..."></textarea>
+ <button class="btn" onclick="saveGift()">Lưu nội dung hộp quà</button>
+
+ <h2 style="margin-top:25px">💌 Bức thư cuối cùng</h2>
+ <textarea class="field" id="letterInput" placeholder="Viết lời chúc Giáng sinh dành riêng cho người ấy..."></textarea>
+ <button class="btn" onclick="saveLetter()">Lưu bức thư</button>
+
+ <hr style="border-color:#ffffff22;margin:25px 0">
+ <h2>🚀 Xuất bản món quà</h2>
+ <p class="desc">Sau khi điền xong, nhấn nút dưới đây. Hệ thống sẽ tạo một file HTML mới đã chứa ảnh và nội dung của cậu. Bản gửi đi sẽ không có khu vực quản trị.</p>
+ <button class="btn" onclick="exportGift()">Tải website hoàn chỉnh ❤️</button>
+ <p class="desc" id="status"></p>
+</section>
+</main>
+<footer>Made with love • Our Little Universe • Christmas 2026</footer>
+
+<script>
+/* Khi xuất bản, dữ liệu sẽ được nhúng trực tiếp vào file HTML */
+const INITIAL = null;
+const months=['Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
+let data=INITIAL||{
+ memories:{},
+ questions:[
+  {q:'Điều gì khiến chúng mình nhớ nhất về năm nay?',a:['Những khoảnh khắc bên nhau','Một bài kiểm tra','Một ngày bình thường'],correct:0,why:'Những điều nhỏ bé đôi khi lại đáng nhớ nhất.'}
+ ],
+ gift:'Cảm ơn cậu vì đã xuất hiện trong năm nay. Mong rằng Giáng sinh này sẽ đem đến cho cậu thật nhiều niềm vui và bình an. ❤️',
+ letter:'Gửi cậu,\n\nCảm ơn cậu vì đã cùng tớ tạo nên những kỷ niệm trong năm nay. Có những ngày rất bình thường nhưng khi nhìn lại, tớ vẫn thấy chúng thật đặc biệt.\n\nMong cậu luôn vui vẻ, bình an và gặp thật nhiều điều tốt đẹp. Hy vọng chúng mình sẽ còn có thêm nhiều mùa Giáng sinh cùng nhau.\n\nMerry Christmas! ❤️'
+};
+let qi=0,answered=false,opened=false;
+
+function renderBalls(){
+ const icons=['🔴','🟡','🔵','💗','✨','🎀','⭐'];
+ document.getElementById('balls').innerHTML=months.map((m,i)=>
+ `<button class="ball" onclick="showMemory(${i})"><span>${icons[i]}</span><strong>${m}</strong><small>Chạm để mở</small></button>`
+ ).join('');
+}
+function showMemory(i){
+ const m=data.memories[months[i]]||{};
+ document.getElementById('memoryView').classList.remove('hidden');
+ document.getElementById('memoryTitle').textContent=m.title||('✦ '+months[i]);
+ document.getElementById('memoryText').textContent=m.text||'Một kỷ niệm đang chờ cậu khám phá...';
+ const img=document.getElementById('memoryImg');
+ if(m.image){img.src=m.image;img.classList.remove('hidden')}else img.classList.add('hidden');
+}
+function closeMemory(){document.getElementById('memoryView').classList.add('hidden')}
+
+function renderQuiz(){
+ const q=data.questions[qi];
+ if(!q){document.getElementById('question').textContent='Cậu đã hoàn thành tất cả câu hỏi! ❤️';document.getElementById('options').innerHTML='';return}
+ answered=false;
+ document.getElementById('question').textContent=(qi+1)+'. '+q.q;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('options').innerHTML=q.a.map((a,i)=>
+ `<button onclick="answer(${i})">${String.fromCharCode(65+i)}. ${escapeHTML(a)}</button>`
+ ).join('');
+}
+function answer(i){
+ if(answered)return;
+ answered=true;
+ const q=data.questions[qi];
+ document.getElementById('feedback').textContent=i===Number(q.correct)?'Chính xác! ❤️ ':'Chưa đúng rồi! ';
+ document.getElementById('feedback').textContent+=q.why||'';
+}
+function nextQuestion(){qi=(qi+1)%data.questions.length;renderQuiz()}
+function openGift(){
+ opened=!opened;
+ document.getElementById('gift').classList.toggle('open',opened);
+ document.getElementById('giftContent').classList.toggle('hidden',!opened);
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+function loadEditor(){
+ const m=data.memories[document.getElementById('monthSelect').value]||{};
+ document.getElementById('memoryHeading').value=m.title||'';
+ document.getElementById('memoryContent').value=m.text||'';
+ document.getElementById('memoryFile').value='';
+}
+function saveMemory(){
+ const month=document.getElementById('monthSelect').value;
+ const title=document.getElementById('memoryHeading').value;
+ const text=document.getElementById('memoryContent').value;
+ const file=document.getElementById('memoryFile').files[0];
+ const save=image=>{
+  const old=data.memories[month]||{};
+  data.memories[month]={title,text,image:image||old.image||''};
+  renderBalls();
+  document.getElementById('status').textContent='Đã lưu '+month+' ❤️';
+ };
+ if(file){
+  const reader=new FileReader();
+  reader.onload=()=>save(reader.result);
+  reader.readAsDataURL(file);
+ }else save('');
+}
+function addQuestion(){
+ const q=document.getElementById('qInput').value.trim();
+ const a=['aInput','bInput','cInput'].map(id=>document.getElementById(id).value.trim());
+ if(!q||a.some(x=>!x)){alert('Cậu hãy điền đủ câu hỏi và ba đáp án nhé!');return}
+ data.questions.push({q,a,correct:Number(document.getElementById('correct').value),why:document.getElementById('explainInput').value});
+ document.getElementById('qInput').value='';
+ ['aInput','bInput','cInput','explainInput'].forEach(id=>document.getElementById(id).value='');
+ renderQuestionList();
+ renderQuiz();
+}
+function renderQuestionList(){
+ document.getElementById('questionList').innerHTML='Đã tạo '+data.questions.length+' câu hỏi.';
+}
+function saveGift(){
+ data.gift=document.getElementById('giftInput').value;
+ alert('Đã lưu nội dung hộp quà!');
+}
+function saveLetter(){
+ data.letter=document.getElementById('letterInput').value;
+ alert('Đã lưu bức thư!');
+}
+function renderText(){
+ document.getElementById('giftContent').textContent=data.gift;
+ document.getElementById('letter').textContent=data.letter;
+}
+function exportGift(){
+ const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+ const embedded=html.replace('const INITIAL = null;','const INITIAL = '+JSON.stringify(data)+';');
+ const output=embedded.replace(/<section class="admin" id="admin">[\s\S]*?<\/section>/,'');
+ const blob=new Blob([output],{type:'text/html;charset=utf-8'});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement('a');
+ a.href=url;a.download='Our_Little_Universe_Christmas.html';
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),3000);
+ document.getElementById('status').textContent='Đã tạo file quà tặng! Hãy mở thử file trước khi gửi nhé. ❤️';
+}
+
+function snow(){
+ const s=document.createElement('div');s.className='snow';s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.opacity=.3+Math.random()*.7;
+ s.style.fontSize=(8+Math.random()*12)+'px';
+ const duration=5+Math.random()*8;
+ s.style.animationDuration=duration+'s';
+ document.body.appendChild(s);
+ setTimeout(()=>s.remove(),duration*1000);
+}
+setInterval(snow,350);
+
+renderBalls();renderQuiz();renderText();loadEditor();renderQuestionList();
+document.getElementById('giftInput').value=data.gift;
+document.getElementById('letterInput').value=data.letter;
+</script>
+</body>
+</html>
+
